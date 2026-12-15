@@ -3438,7 +3438,7 @@ function wp_print_inline_script_tag( $data, $attributes = array() ) {
  *
  * It is possible to inject attributes in the `<style>` tag via the {@see 'wp_inline_style_attributes'} filter.
  *
- * @since 7.2.0
+ * @since 7.3.0
  *
  * @param string                     $data       CSS for the style tag.
  * @param array<string, string|bool> $attributes Optional. Key-value pairs representing `<style>` tag attributes.
@@ -3469,7 +3469,7 @@ function wp_get_inline_style_tag( $data, array $attributes = array() ): string {
 	 * The `id` attribute, when supplied, cannot be changed or removed by this filter, since other code may locate the
 	 * `<style>` tag by it. For example, the Customizer preview locates the `wp-custom-css` style to update it.
 	 *
-	 * @since 7.2.0
+	 * @since 7.3.0
 	 *
 	 * @param array<string, string|bool> $attributes Key-value pairs representing `<style>` tag attributes.
 	 *                                               Only the attribute name is added to the `<style>` tag for
@@ -3489,7 +3489,7 @@ function wp_get_inline_style_tag( $data, array $attributes = array() ): string {
 					'<code>id</code>',
 					'<code>wp_inline_style_attributes</code>'
 				),
-				'7.2.0'
+				'7.3.0'
 			);
 		}
 		$processor->set_attribute( 'id', $attributes['id'] );
@@ -3526,7 +3526,7 @@ function wp_get_inline_style_tag( $data, array $attributes = array() ): string {
  *
  * It is possible to inject attributes in the `<style>` tag via the {@see 'wp_inline_style_attributes'} filter.
  *
- * @since 7.2.0
+ * @since 7.3.0
  *
  * @param string                     $data       CSS for the style tag.
  * @param array<string, string|bool> $attributes Optional. Key-value pairs representing `<style>` tag attributes.
