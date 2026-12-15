@@ -745,6 +745,56 @@ HTML;
 	}
 
 	/**
+	 * Tests that inline style attributes are filtered during normal style output.
+	 *
+	 * @ticket 51325
+	 */
+	public function test_inline_style_attributes_filter() {
+		$mock_action = new MockAction();
+		add_filter( 'wp_inline_style_attributes', array( $mock_action, 'filter' ) );
+		add_filter(
+			'wp_inline_style_attributes',
+			static function ( array $attributes ) {
+				$attributes['nonce'] = 'test-nonce';
+				return $attributes;
+			}
+		);
+
+		wp_enqueue_style( 'handle', 'http://example.com', array(), '1' );
+		wp_add_inline_style( 'handle', 'body { color: #123456; }' );
+
+		$expected = <<<'HTML'
+			<link rel="stylesheet" id="handle-css" href="http://example.com?ver=1" media="all">
+			<style id="handle-inline-css" nonce="test-nonce">
+			body { color: #123456; }
+			/*# sourceURL=handle-inline-css */
+			</style>
+
+			HTML;
+
+		$this->assertEqualHTML( $expected, get_echo( 'wp_print_styles' ) );
+		$this->assertSame( 1, $mock_action->get_call_count() );
+		$this->assertSame( array( 'id' => 'handle-inline-css' ), $mock_action->get_args()[0][0] );
+	}
+
+	/**
+	 * Tests that inline style attributes are not filtered when style output is suppressed.
+	 *
+	 * @ticket 51325
+	 */
+	public function test_inline_style_attributes_filter_not_called_when_output_is_suppressed() {
+		add_filter( 'style_loader_src', '__return_false' );
+		$mock_action = new MockAction();
+		add_filter( 'wp_inline_style_attributes', array( $mock_action, 'filter' ) );
+
+		wp_enqueue_style( 'handle', 'http://example.com', array(), '1' );
+		wp_add_inline_style( 'handle', 'body { color: #123456; }' );
+
+		$this->assertSame( '', get_echo( 'wp_print_styles' ) );
+		$this->assertSame( 0, $mock_action->get_call_count() );
+	}
+
+	/**
 	 * Test normalizing relative links in CSS.
 	 *
 	 * @dataProvider data_normalize_relative_css_links
