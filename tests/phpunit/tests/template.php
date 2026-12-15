@@ -1630,7 +1630,7 @@ class Tests_Template extends WP_UnitTestCase {
 					),
 					'BODY' => array(),
 				),
-				'assert'            => function ( string $buffer, string $filtered_buffer ) {
+				'assert'            => static function ( string $buffer, string $filtered_buffer ) {
 					$processor = new WP_HTML_Tag_Processor( $filtered_buffer );
 					$found     = false;
 					while ( $processor->next_tag( 'STYLE' ) ) {
@@ -1639,12 +1639,12 @@ class Tests_Template extends WP_UnitTestCase {
 							continue;
 						}
 						$id = $processor->get_attribute( 'id' );
-						$this->assertSame( hash( 'sha256', $processor->get_modifiable_text() ), $hash, "Expected the hash to match the printed CSS for the STYLE with ID: $id" );
+						self::assertSame( hash( 'sha256', $processor->get_modifiable_text() ), $hash, "Expected the hash to match the printed CSS for the STYLE with ID: $id" );
 						if ( 'wp-block-library-inline-css' === $id ) {
 							$found = true;
 						}
 					}
-					$this->assertTrue( $found, 'Expected the hoisted wp-block-library inline style to have a hash.' );
+					self::assertTrue( $found, 'Expected the hoisted wp-block-library inline style to have a hash.' );
 				},
 			),
 
@@ -1684,16 +1684,16 @@ class Tests_Template extends WP_UnitTestCase {
 					),
 					'BODY' => array(),
 				),
-				'assert'            => function ( string $buffer, string $filtered_buffer ) {
+				'assert'            => static function ( string $buffer, string $filtered_buffer ) {
 					$processor = new WP_HTML_Tag_Processor( $filtered_buffer );
 					$found     = false;
 					while ( $processor->next_tag( 'STYLE' ) ) {
 						if ( 'wp-block-library-inline-css' === $processor->get_attribute( 'id' ) ) {
 							$found = true;
-							$this->assertSame( 'yes', $processor->get_attribute( 'data-preserved' ), 'Expected the existing attribute to be preserved.' );
+							self::assertSame( 'yes', $processor->get_attribute( 'data-preserved' ), 'Expected the existing attribute to be preserved.' );
 						}
 					}
-					$this->assertTrue( $found, 'Expected the wp-block-library inline style to be present.' );
+					self::assertTrue( $found, 'Expected the wp-block-library inline style to be present.' );
 				},
 			),
 
